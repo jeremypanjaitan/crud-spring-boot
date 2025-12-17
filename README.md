@@ -54,10 +54,17 @@ A Spring Boot CRUD application for managing books with authentication, built usi
 
 ### Prerequisites
 
+**Option 1: Local Development**
 - Java 17 or higher
 - Gradle (included via wrapper)
 
+**Option 2: Docker**
+- Docker
+- Docker Compose (optional, but recommended)
+
 ### Running the Application
+
+#### Option 1: Local Development
 
 1. **Build the application:**
    ```bash
@@ -70,6 +77,47 @@ A Spring Boot CRUD application for managing books with authentication, built usi
    ```
 
 3. **Access the application:**
+   - Open your browser and navigate to: `http://localhost:8080`
+   - You'll be redirected to the login page
+
+#### Option 2: Using Docker
+
+**Using Docker Compose (Recommended):**
+
+1. **Build and run:**
+   ```bash
+   docker-compose up --build
+   ```
+
+2. **Run in detached mode:**
+   ```bash
+   docker-compose up -d
+   ```
+
+3. **Stop the application:**
+   ```bash
+   docker-compose down
+   ```
+
+**Using Docker directly:**
+
+1. **Build the Docker image:**
+   ```bash
+   docker build -t book-management-app .
+   ```
+
+2. **Run the container:**
+   ```bash
+   docker run -p 8080:8080 --name book-app book-management-app
+   ```
+
+3. **Stop and remove the container:**
+   ```bash
+   docker stop book-app
+   docker rm book-app
+   ```
+
+4. **Access the application:**
    - Open your browser and navigate to: `http://localhost:8080`
    - You'll be redirected to the login page
 
@@ -169,6 +217,56 @@ src/main/resources/
 - `GET /books/{id}/edit` - Show edit form
 - `POST /books/{id}` - Update book
 - `POST /books/{id}/delete` - Delete book
+
+## Docker
+
+### Dockerfile Structure
+
+The Dockerfile uses a **multi-stage build** approach for optimization:
+
+**Stage 1: Build**
+- Uses `gradle:8.5-jdk17` image
+- Copies source code and dependencies
+- Builds the application JAR file
+- Excludes tests to speed up the build
+
+**Stage 2: Runtime**
+- Uses lightweight `eclipse-temurin:17-jre-alpine` image (smaller footprint)
+- Copies only the built JAR from the build stage
+- Exposes port 8080
+- Sets JVM options for containerized environments
+- Final image size: ~200MB (vs ~800MB without multi-stage)
+
+### Docker Compose
+
+The `docker-compose.yml` includes:
+- Automatic build and run configuration
+- Port mapping (8080:8080)
+- Health checks
+- Auto-restart policy
+- Environment variable configuration
+
+### Docker Commands Cheat Sheet
+
+```bash
+# Build and run with Docker Compose
+docker-compose up --build
+
+# View logs
+docker-compose logs -f
+
+# Stop and remove containers
+docker-compose down
+
+# Rebuild image
+docker-compose build --no-cache
+
+# Check container status
+docker ps
+
+# Access container shell
+docker exec -it book-management-crud sh
+```
 
 ## Development
 
