@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${action} + ' Book - Book Management'">Book Form</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <h1 class="text-2xl font-bold text-gray-800">Book Management System</h1>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <span class="text-gray-700">Welcome, <span sec:authentication="name" class="font-semibold"></span></span>
+                    <form th:action="@{/logout}" method="post" class="inline">
+                        <button type="submit" class="bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 transition duration-200">
+                            Logout
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Back Button -->
+        <div class="mb-6">
+            <a th:href="@{/books}" class="inline-flex items-center text-blue-600 hover:text-blue-800 transition">
+                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+                </svg>
+                Back to Books List
+            </a>
+        </div>
+
+        <!-- Form Card -->
+        <div class="bg-white rounded-lg shadow-lg p-8">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6" th:text="${action} + ' Book'">Book Form</h2>
+
+            <!-- Error message -->
+            <div th:if="${errorMessage}" class="mb-4 p-4 bg-red-100 border border-red-400 text-red-700 rounded">
+                <span th:text="${errorMessage}"></span>
+            </div>
+
+            <form th:action="${book.id != null} ? @{/books/{id}(id=${book.id})} : @{/books}"
+                  th:object="${book}"
+                  method="post"
+                  class="space-y-6">
+
+                <!-- Title -->
+                <div>
+                    <label for="title" class="block text-sm font-medium text-gray-700 mb-2">
+                        Title <span class="text-red-500">*</span>
+                    </label>
+                    <input type="text"
+                           id="title"
+                           th:field="*{title}"
+                           required
+                           class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition"
+                           placeholder="Enter book title">
+                </div>
+
+                <!-- Author -->
+                <div>
+                    <label for="author" class="block text-sm font-medium text-gray-700 mb-2">
+                        Author <span class="text-red-500">*</span>
+                    </label>
+                    <input type="text"
+                           id="author"
+                           th:field="*{author}"
+                           required
+                           class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition"
+                           placeholder="Enter author name">
+                </div>
+
+                <!-- ISBN -->
+                <div>
+                    <label for="isbn" class="block text-sm font-medium text-gray-700 mb-2">
+                        ISBN <span class="text-red-500">*</span>
+                    </label>
+                    <input type="text"
+                           id="isbn"
+                           th:field="*{isbn}"
+                           required
+                           class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition font-mono"
+                           placeholder="Enter ISBN (e.g., 978-3-16-148410-0)">
+                    <p class="mt-1 text-sm text-gray-500">ISBN must be unique</p>
+                </div>
+
+                <!-- Published Date -->
+                <div>
+                    <label for="publishedDate" class="block text-sm font-medium text-gray-700 mb-2">
+                        Published Date
+                    </label>
+                    <input type="date"
+                           id="publishedDate"
+                           th:field="*{publishedDate}"
+                           class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition">
+                </div>
+
+                <!-- Buttons -->
+                <div class="flex space-x-4 pt-4">
+                    <button type="submit"
+                            class="flex-1 bg-blue-600 text-white py-3 px-6 rounded-lg hover:bg-blue-700 focus:ring-4 focus:ring-blue-300 transition duration-200 font-medium">
+                        <span th:text="${action} + ' Book'">Save Book</span>
+                    </button>
+                    <a th:href="@{/books}"
+                       class="flex-1 bg-gray-500 text-white py-3 px-6 rounded-lg hover:bg-gray-600 focus:ring-4 focus:ring-gray-300 transition duration-200 font-medium text-center">
+                        Cancel
+                    </a>
+                </div>
+            </form>
+        </div>
+
+        <!-- Help Text -->
+        <div class="mt-6 bg-blue-50 border border-blue-200 rounded-lg p-4">
+            <p class="text-sm text-blue-800">
+                <strong>Note:</strong> Fields marked with <span class="text-red-500">*</span> are required.
+                Make sure to provide unique ISBN for each book.
+            </p>
+        </div>
+    </div>
+</body>
+</html>
